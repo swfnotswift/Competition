@@ -1,0 +1,127 @@
+openapi: 3.1.0
+info:
+  title: Sales Forecasting Competition Tools
+  version: 1.0.0
+  description: Dify OpenAPI tool definitions for the sales forecasting agent competition.
+servers:
+  - url: http://host.docker.internal:8001
+    description: Default URL when Dify runs inside Docker Desktop and the tool server runs on Windows host.
+paths:
+  /health:
+    get:
+      operationId: health
+      summary: Check tool service health
+      responses:
+        "200":
+          description: Health status
+  /predict_sales_pipeline:
+    post:
+      operationId: predict_sales_pipeline
+      summary: Run the complete sales forecasting pipeline
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [input_csv_path, output_dir]
+              properties:
+                input_csv_path:
+                  type: string
+                  description: Path to unlabelled.csv.
+                output_dir:
+                  type: string
+                  description: Directory where result.csv will be written.
+                train_csv_path:
+                  type: string
+                  description: Optional train.csv path used by baseline implementations.
+      responses:
+        "200":
+          description: Prediction result metadata
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success, failed]
+                  result_csv_path:
+                    type: string
+                  row_count:
+                    type: integer
+                  message:
+                    type: string
+  /doc_qa:
+    post:
+      operationId: doc_qa
+      summary: Answer questions based on competition documents
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuestionRequest"
+      responses:
+        "200":
+          description: Document QA response
+  /data_qa:
+    post:
+      operationId: data_qa
+      summary: Answer statistical questions based on CSV data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuestionRequest"
+      responses:
+        "200":
+          description: Data QA response
+  /visualize:
+    post:
+      operationId: visualize
+      summary: Generate a chart for a CSV data question
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuestionRequest"
+      responses:
+        "200":
+          description: Visualization response
+  /generate_report_mock:
+    post:
+      operationId: generate_report_mock
+      summary: Mock report generator for evaluator smoke tests
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                output_dir:
+                  type: string
+                tool_endpoints:
+                  type: object
+                  additionalProperties:
+                    type: string
+      responses:
+        "200":
+          description: Mock agent response
+components:
+  schemas:
+    QuestionRequest:
+      type: object
+      required: [question]
+      properties:
+        question:
+          type: string
+        corpus_dir:
+          type: string
+        csv_path:
+          type: string
+        output_dir:
+          type: string

@@ -1,0 +1,118 @@
+# eval_config.yaml
+# 出题方评测配置文件模板
+
+paths:
+  # 公开训练数据
+  train_csv: "source_data/train.csv"
+
+  # 公开调试待预测数据
+  public_unlabelled_csv: "source_data/unlabelled.csv"
+
+  # 正式隐藏评测数据
+  hidden_unlabelled_csv: "hidden/unlabelled.csv"
+  hidden_label_csv: "hidden/label.csv"
+
+  # 第二部分正式隐藏真题
+  scenario_zip: "scenario/scenario.zip"
+  scenario_extract_dir: "scenario/extracted"
+
+  # 第二部分调试题
+  test_zip: "test/test.zip"
+  test_extract_dir: "test/extracted"
+
+  # 第三部分报告需求和模板
+  agent_requirement_docx: "report_requirements/agent_requirement.docx"
+  report_template_docx: "report_requirements/report_template.docx"
+
+  # 输出目录
+  output_dir: "outputs"
+  part1_output_dir: "outputs/part1"
+  part2_output_dir: "outputs/part2"
+  part3_output_dir: "outputs/part3"
+  smoke_test_output_dir: "outputs/smoke_test"
+
+part1:
+  max_score: 40
+  metric: "rmspe"
+  lower_is_better: true
+
+  # 预测 Pipeline MCP HTTP 地址。
+  # 如果使用本地 result.csv 评测，可不填写该项。
+  predict_url: "http://127.0.0.1:8000/predict_sales_pipeline"
+
+  # 预测服务超时时间，单位秒。
+  timeout_seconds: 600
+
+  # result.csv 是否允许额外字段。
+  # 正式评测建议 false。
+  allow_extra_columns: false
+
+part2:
+  max_score: 20
+
+  tools:
+    doc_qa: "doc_qa"
+    data_qa: "data_qa"
+    visualize: "visualize"
+
+  case_score:
+    total_per_case: 4.0
+    doc_qa: 1.2
+    data_qa: 1.2
+    visualize: 1.6
+
+  # 第二部分 Skills/MCP 服务地址，按实际部署修改。
+  skill_server_url: "http://127.0.0.1:8001"
+
+  timeout_seconds: 300
+
+part3:
+  max_score: 40
+
+  # Dify App 或智能体 API 地址，按实际部署修改。
+  agent_api_url: "http://127.0.0.1:8002/chat"
+  # 如果使用本项目 baseline/mock agent，可临时设置为：
+  # agent_api_url: "http://127.0.0.1:8001/generate_report_mock"
+
+  timeout_seconds: 900
+
+  scoring:
+    report_accuracy: 16
+    report_completeness: 10
+    tool_usage_correctness: 6
+    visualization_integration: 4
+    template_format: 4
+
+normalization:
+  # 第一部分 RMSPE 归一化方式
+  part1_formula: "((max_rmspe - current_rmspe) / (max_rmspe - min_rmspe)) * 40"
+
+  # 第三部分如采用相对归一化，可使用该公式；
+  # 若采用人工原始分，可直接按 rubric 计分。
+  part3_formula: "((current_raw_score - min_raw_score) / (max_raw_score - min_raw_score)) * 40"
+
+security:
+  # 正式评测时应防止参赛者访问隐藏标签文件。
+  hide_label_file_from_participant: true
+
+  # 是否启用隔离执行环境。
+  use_sandbox: true
+
+  # 单个提交最大运行时间。
+  max_total_runtime_seconds: 1800
+
+dify:
+  # Dify 通过 OpenAPI 导入工具时使用的规范文件。
+  openapi_tools_yaml: "dify_support/openapi_tools.yaml"
+
+  # Dify 在 Docker Desktop 内运行、工具服务在宿主机运行时使用。
+  docker_desktop_tool_base_url: "http://host.docker.internal:8001"
+
+  # Dify 和工具服务在同一宿主机直接运行时使用。
+  local_tool_base_url: "http://127.0.0.1:8001"
+
+  required_operation_ids:
+    - predict_sales_pipeline
+    - doc_qa
+    - data_qa
+    - visualize
