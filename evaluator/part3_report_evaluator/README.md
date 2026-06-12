@@ -32,10 +32,48 @@ python -m uvicorn evaluator.part3_report_evaluator.report_eval_service:app --hos
 接口：
 
 ```text
-POST /evaluate_report
-POST /evaluate_text
 GET  /health
+POST /evaluate_report           # Part3 报告评测（按文件路径）
+POST /evaluate_text             # Part3 报告评测（直接传文本）
+POST /evaluate_part1            # Part1 预测评测（提交 result.csv 路径）
+POST /evaluate_part2            # Part2 问答评测（直接提交答案）
+POST /predict_sales_pipeline    # 基线工具：Part1 预测（复用 dify_support/baseline_service.py）
+POST /doc_qa                    # 基线工具：文档问答
+POST /data_qa                   # 基线工具：数据问答
 ```
+
+### POST /evaluate_part1
+
+复用 `evaluator/eval_part1_prediction.py` 的打分逻辑，提交 result.csv 路径即可：
+
+```json
+{
+  "result_csv_path": "outputs/part1_smoke/result.csv",
+  "input_csv_path": "hidden/unlabelled.csv",
+  "label_csv_path": "hidden/label.csv",
+  "output_path": "outputs/part1/metrics.json"
+}
+```
+
+`input_csv_path`、`label_csv_path` 可省略（默认 hidden 目录）。返回 RMSPE/RMSE/MAE 和格式校验错误列表。
+
+### POST /evaluate_part2
+
+复用 `evaluator/eval_part2_http.py` 的打分逻辑，直接提交各题答案（不再由评测器调用选手服务）：
+
+```json
+{
+  "answers": [
+    {"task_id": "test_01_easy_doc_qa", "result": {"answer": "...", "status": "success"}},
+    {"task_id": "test_01_easy_data_qa", "result": {"answer": "...", "result": {"dataset_summary": {"row_count": 970379, "store_count": 1115}}, "status": "success"}}
+  ],
+  "cases_dir": "test/test",
+  "gold_answers_path": "outputs/gold_answers.json",
+  "output_path": "outputs/part2/part2_results.json"
+}
+```
+
+`result` 字段为选手工具的原始 JSON 响应；data_qa 的 `result.result` 里必须包含与题目 `answer_key` 同名且与标准答案精确一致的对象才能得分。未提交答案的题按 0 分（tool_call_failed）处理。
 
 评分拆分：
 

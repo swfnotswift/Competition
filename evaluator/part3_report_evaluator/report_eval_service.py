@@ -9,9 +9,11 @@ The evaluator splits scoring into:
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
 import os
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -767,6 +769,230 @@ def evaluate_text(request: EvaluateTextRequest) -> dict[str, Any]:
         result_csv_summary=request.result_csv_summary,
         llm_config=request.llm,
     )
+
+
+def _import_baseline_service():
+    """Load dify_support/baseline_service.py for the Part1/Part2 tool endpoints."""
+    if str(ROOT_DIR) not in sys.path:
+        sys.path.insert(0, str(ROOT_DIR))
+    try:
+        from dify_support import baseline_service
+    except ImportError:  # CLI evaluation can still run without FastAPI/pandas installed.
+        return None
+    return baseline_service
+
+
+_baseline_tools = _import_baseline_service()
+
+if _baseline_tools is not None:
+    PredictRequest = _baseline_tools.PredictRequest
+    QuestionRequest = _baseline_tools.QuestionRequest
+
+    @app.post("/predict_sales_pipeline")
+    def predict_sales_pipeline(payload: PredictRequest) -> dict[str, Any]:
+        return _baseline_tools.predict_sales_pipeline(payload)
+
+    @app.post("/doc_qa")
+    def doc_qa(payload: QuestionRequest) -> dict[str, Any]:
+        return _baseline_tools.doc_qa(payload)
+
+    @app.post("/data_qa")
+    def data_qa(payload: QuestionRequest) -> dict[str, Any]:
+        return _baseline_tools.data_qa(payload)
+
+
+def _import_part_evaluator(module_name: str):
+    """Load evaluator/eval_part1_prediction.py or eval_part2_http.py for the HTTP endpoints."""
+    if str(ROOT_DIR) not in sys.path:
+        sys.path.insert(0, str(ROOT_DIR))
+    try:
+        return importlib.import_module(f"evaluator.{module_name}")
+    except ImportError:  # Keep the service importable without pandas/sklearn installed.
+        return None
+
+
+_part1_eval = _import_part_evaluator("eval_part1_prediction")
+_part2_eval = _import_part_evaluator("eval_part2_http")
+
+
+class EvaluatePart1Request(BaseModel):
+    result_csv_path: str
+    input_csv_path: str = "hidden/unlabelled.csv"
+    label_csv_path: str = "hidden/label.csv"
+    allow_extra_columns: bool = False
+    participant_id: str | None = None
+    output_path: str | None = None
+
+
+class Part2TaskAnswer(BaseModel):
+    task_id: str
+    result: dict[str, Any]
+
+
+class EvaluatePart2Request(BaseModel):
+    answers: list[Part2TaskAnswer]
+    cases_dir: str = "test/test"
+    gold_answers_path: str | None = "outputs/gold_answers.json"
+    similarity_threshold: float | None = None
+    unsupported_ratio_threshold: float | None = None
+    answer_keyword_weight: float | None = None
+    answer_similarity_weight: float | None = None
+    output_path: str | None = None
+
+
+def write_output_json(output_path: str | None, result: dict[str, Any]) -> None:
+    if not output_path:
+        return
+    resolved = resolve_path(output_path)
+    if resolved:
+        resolved.parent.mkdir(parents=True, exist_ok=True)
+        resolved.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+@app.post("/evaluate_part1")
+def evaluate_part1(request: EvaluatePart1Request) -> dict[str, Any]:
+    if _part1_eval is None:
+        return {"status": "failed", "message": "Part1 evaluator unavailable: pandas/numpy is not installed."}
+
+    try:
+        metrics = _part1_eval.evaluate_prediction(
+            input_csv=resolve_path(request.input_csv_path),
+            label_csv=resolve_path(request.label_csv_path),
+            result_csv=resolve_path(request.result_csv_path),
+            strict_column_order=not request.allow_extra_columns,
+        )
+    except Exception as exc:  # noqa: BLE001 - evaluator should return reviewable failure details.
+        return {"status": "failed", "message": str(exc)}
+
+    if request.participant_id:
+        metrics["participant_id"] = request.participant_id
+    write_output_json(request.output_path, metrics)
+    return metrics
+
+
+@app.post("/evaluate_part2")
+def evaluate_part2(request: EvaluatePart2Request) -> dict[str, Any]:
+    if _part2_eval is None:
+        return {"status": "failed", "message": "Part2 evaluator unavailable: scikit-learn is not installed."}
+
+    cases_dir = resolve_path(request.cases_dir)
+    if cases_dir is None or not cases_dir.exists():
+        return {"status": "failed", "message": f"cases_dir not found: {request.cases_dir}"}
+
+    gold_answers = load_json_path(request.gold_answers_path)
+    similarity_threshold = (
+        request.similarity_threshold
+        if request.similarity_threshold is not None
+        else _part2_eval.DEFAULT_SIMILARITY_THRESHOLD
+    )
+    unsupported_ratio_threshold = (
+        request.unsupported_ratio_threshold
+        if request.unsupported_ratio_threshold is not None
+        else _part2_eval.DEFAULT_UNSUPPORTED_RATIO_THRESHOLD
+    )
+    answer_keyword_weight = (
+        request.answer_keyword_weight
+        if request.answer_keyword_weight is not None
+        else _part2_eval.DEFAULT_ANSWER_KEYWORD_WEIGHT
+    )
+    answer_similarity_weight = (
+        request.answer_similarity_weight
+        if request.answer_similarity_weight is not None
+        else _part2_eval.DEFAULT_ANSWER_SIMILARITY_WEIGHT
+    )
+
+    answers_by_task = {item.task_id: item.result for item in request.answers}
+    cases = []
+    for case_dir in sorted(cases_dir.iterdir()):
+        if not case_dir.is_dir():
+            continue
+        questions_path = case_dir / "questions.json"
+        if not questions_path.exists():
+            continue
+
+        questions = json.loads(questions_path.read_text(encoding="utf-8"))
+        rubric = load_json_path(str(case_dir / "rubric.json")) or {}
+        gold_template = load_json_path(str(case_dir / "gold_answer_template.json")) or {}
+        case_output = {
+            "case_id": questions.get("case_id", case_dir.name),
+            "difficulty": questions.get("difficulty"),
+            "task_outputs": [],
+            "case_score": 0.0,
+            "case_scored_max": 0.0,
+            "case_rubric_total": rubric.get("total_score"),
+        }
+
+        for task in questions.get("tasks", []):
+            tool_name = task.get("module") or task.get("tool")
+            task_id = task.get("task_id")
+
+            if tool_name not in _part2_eval.SUPPORTED_PART2_TOOLS:
+                case_output["task_outputs"].append(
+                    {
+                        "task_id": task_id,
+                        "module": tool_name,
+                        "question": task.get("question", ""),
+                        "status": "skipped",
+                        "result": {
+                            "status": "skipped",
+                            "message": "Part 2 now evaluates only doc_qa and data_qa.",
+                        },
+                    }
+                )
+                continue
+
+            result = answers_by_task.get(task_id)
+            if result is None:
+                result = {"status": "failed", "message": f"answer not submitted for task: {task_id}"}
+                status = "failed"
+            else:
+                status = result.get("status", "success")
+
+            task_output = {
+                "task_id": task_id,
+                "module": tool_name,
+                "question": task.get("question", ""),
+                "status": status,
+                "result": result,
+            }
+            scoring = _part2_eval.score_task(
+                task=task,
+                result=result,
+                status=status,
+                rubric=rubric,
+                gold_template=gold_template,
+                gold_answers=gold_answers,
+                similarity_threshold=similarity_threshold,
+                unsupported_ratio_threshold=unsupported_ratio_threshold,
+                answer_keyword_weight=answer_keyword_weight,
+                answer_similarity_weight=answer_similarity_weight,
+            )
+            if scoring is not None:
+                task_output["scoring"] = scoring
+                case_output["case_score"] += float(scoring.get("score", 0.0))
+                case_output["case_scored_max"] += float(scoring.get("max_score", 0.0))
+
+            case_output["task_outputs"].append(task_output)
+
+        cases.append(case_output)
+
+    summary = {
+        "status": "success",
+        "answer_source": "submitted",
+        "case_count": len(cases),
+        "total_score": float(sum(case.get("case_score", 0.0) for case in cases)),
+        "total_scored_max": float(sum(case.get("case_scored_max", 0.0) for case in cases)),
+        "scored_modules": ["doc_qa", "data_qa"] if gold_answers is not None else ["doc_qa"],
+        "scoring_note": (
+            "doc_qa uses weighted keyword/TF-IDF answer scoring plus no-hallucination scoring; "
+            "data_qa uses exact-match scoring."
+            if gold_answers is not None
+            else "Only doc_qa is automatically scored because gold_answers_path was not provided."
+        ),
+        "cases": cases,
+    }
+    write_output_json(request.output_path, summary)
+    return summary
 
 
 def main() -> None:
