@@ -6,7 +6,7 @@
 
 赛题以 Rossmann 门店销售额预测任务为业务底座，要求参赛者完成从传统数据科学建模到工具封装、再到智能体报告生成的完整流程。
 
-本版本额外补齐了 Dify 支撑闭环：参赛者可以通过 Dify Workflow/Chatflow 导入 OpenAPI 工具，调用预测 Pipeline、文档问答、数据问答和可视化工具；出题方可以使用 HTTP 评测器和冒烟测试脚本验证提交物是否可运行、可调用、可评分。
+本版本额外补齐了 Dify 支撑闭环：参赛者可以通过 Dify Workflow/Chatflow 导入 OpenAPI 工具，调用预测 Pipeline、文档问答和数据问答工具；出题方可以使用 HTTP 评测器和冒烟测试脚本验证提交物是否可运行、可调用、可评分。
 
 本赛题分为三个部分：
 
@@ -18,9 +18,9 @@
    - 出题方使用隐藏标签 `label.csv` 计算 RMSPE 并赋分。
 
 2. **技能开发**
-   - 参赛者开发文档问答、数据问答和数据可视化相关 Skills/MCP 工具；
+   - 参赛者开发文档问答和数据问答相关 Skills/MCP 工具；
    - 出题方使用隐藏的 `scenario.zip` 进行测试；
-   - 根据问答准确性、数据计算正确性和可视化质量评分。
+   - 根据文档问答准确性和数据计算正确性评分。
 
 3. **智能体开发**
    - 参赛者基于 Dify 等智能体平台构建报告生成智能体；
@@ -193,7 +193,6 @@ Competition/
 3. 每组真题应包含：
    - 文档问答题；
    - 数据问答题；
-   - 数据可视化题；
    - 标准答案模板；
    - 评分规则。
 
@@ -251,7 +250,7 @@ Competition/
 建议：
 
 1. `test.zip` 应提供给参赛者；
-2. 参赛者可以使用 `test.zip` 本地调试文档问答、数据问答和数据可视化工具；
+2. 参赛者可以使用 `test.zip` 本地调试文档问答和数据问答工具；
 3. `test.zip` 不参与正式排名；
 4. 正式评测使用 `scenario/scenario.zip`。
 
@@ -285,7 +284,7 @@ tqdm
 
 | 文件或目录 | 作用 |
 |---|---|
-| `dify_support/baseline_service.py` | FastAPI baseline 工具服务，暴露预测、文档问答、数据问答、可视化和 mock report 接口 |
+| `dify_support/baseline_service.py` | FastAPI baseline 工具服务，暴露预测、文档问答、数据问答和 mock report 接口 |
 | `dify_support/openapi_tools.yaml` | 可导入 Dify 的 OpenAPI 工具定义 |
 | `dify_support/smoke_test.py` | 不依赖 Dify API Key 的端到端冒烟测试 |
 | `dify_support/README.md` | Dify 支撑包说明 |
@@ -499,14 +498,13 @@ python evaluator/eval_part1_prediction.py \
 
 ### 6.1 任务说明
 
-参赛者需要开发文档问答、数据问答和数据可视化相关 Skills/MCP 工具。
+参赛者需要开发文档问答和数据问答相关 Skills/MCP 工具。
 
-建议至少包含以下三个工具：
+建议至少包含以下两个工具：
 
 ```text
 doc_qa
 data_qa
-visualize
 ```
 
 ---
@@ -517,7 +515,6 @@ visualize
 |---|---|
 | `doc_qa` | 根据赛题文档和语料回答问题 |
 | `data_qa` | 根据 CSV 数据回答统计分析问题 |
-| `visualize` | 根据问题生成数据可视化图表 |
 
 ---
 
@@ -580,7 +577,6 @@ python evaluator/validate_part2_case_structure.py \
 预测 Pipeline MCP
 文档问答工具
 数据问答工具
-数据可视化工具
 ```
 
 并生成完整销售额预测研究报告。
@@ -598,8 +594,7 @@ python evaluator/validate_part2_case_structure.py \
 5. 预测结果分析；
 6. 文档问答结果；
 7. 数据问答结果；
-8. 数据可视化结果；
-9. 结论与业务建议。
+8. 结论与业务建议。
 
 具体要求见：
 
@@ -661,9 +656,8 @@ score = ((max_rmspe - current_rmspe) / (max_rmspe - min_rmspe)) * 40
 建议 5 组正式真题，每组 4 分：
 
 ```text
-文档问答：1.2 分
-数据问答：1.2 分
-数据可视化：1.6 分
+文档问答：2.0 分
+数据问答：2.0 分
 ```
 
 ---
@@ -679,7 +673,7 @@ score = ((max_rmspe - current_rmspe) / (max_rmspe - min_rmspe)) * 40
 | 报告准确性 | 16 |
 | 报告完备性 | 10 |
 | 工具调用正确性 | 6 |
-| 可视化整合质量 | 4 |
+| 工具结果整合质量 | 4 |
 | 模板格式规范 | 4 |
 
 ---

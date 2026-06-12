@@ -1,0 +1,16 @@
+{
+  "case_id": "test_01_easy",
+  "difficulty": "easy",
+  "doc_qa": {
+    "answer": "本赛题的预测目标字段是 Sales，表示门店在某一天的销售额。",
+    "keywords": [
+      "Sales",
+      "预测目标字段",
+      "销售额"
+    ]
+  },
+  "data_qa": {
+    "answer_key": "dataset_summary",
+    "note": "请运行 evaluator/generate_gold_answers.py 基于真实 train.csv 自动生成该部分标准答案。"
+  }
+}

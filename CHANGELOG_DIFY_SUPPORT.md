@@ -6,11 +6,11 @@
 
 | 文件 | 作用 |
 |---|---|
-| `dify_support/baseline_service.py` | 新增 FastAPI baseline 工具服务，提供预测、文档问答、数据问答、可视化和 mock report 接口。 |
+| `dify_support/baseline_service.py` | 新增 FastAPI baseline 工具服务，提供预测、文档问答、数据问答和 mock report 接口。 |
 | `dify_support/openapi_tools.yaml` | 新增 Dify 可导入的 OpenAPI 工具定义，统一 operationId 和请求/响应字段。 |
 | `dify_support/smoke_test.py` | 新增端到端冒烟测试，验证 OpenAPI 定义、baseline 接口和 Part 1 评测链路。 |
 | `dify_support/README.md` | 新增 Dify 支撑包说明，描述如何启动服务和运行测试。 |
-| `evaluator/eval_part2_http.py` | 新增第二部分 HTTP 工具评测器，可批量调用 `doc_qa`、`data_qa`、`visualize`。 |
+| `evaluator/eval_part2_http.py` | 新增第二部分 HTTP 工具评测器，可批量调用 `doc_qa`、`data_qa`。 |
 | `evaluator/eval_part3_agent_http.py` | 新增第三部分 Agent/Workflow HTTP 评测器，检查报告文件和工具调用日志。 |
 | `public/dify_integration_spec.md` | 新增 Dify 接入规范，明确 Dify Workflow/OpenAPI 工具/运行日志/输出格式。 |
 | `tutorials/organizer_guide.md` | 新增出题方完整教程。 |
@@ -44,7 +44,7 @@ python dify_support/smoke_test.py
 1. OpenAPI 文件包含全部必需 operationId；
 2. baseline `predict_sales_pipeline` 能生成 `result.csv`；
 3. `eval_part1_prediction.py` 能计算 RMSPE；
-4. `doc_qa`、`data_qa`、`visualize`、`generate_report_mock` 均返回 `status=success`；
+4. `doc_qa`、`data_qa`、`generate_report_mock` 均返回 `status=success`；
 5. 输出 `outputs/smoke_test/smoke_test_summary.json`。
 
 另已通过真实 HTTP 服务验证：

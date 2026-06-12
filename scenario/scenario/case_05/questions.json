@@ -1,0 +1,25 @@
+{
+  "case_id": "case_05_hard",
+  "difficulty": "hard",
+  "tasks": [
+    {
+      "task_id": "case_05_hard_doc_qa",
+      "module": "doc_qa",
+      "question": "综合说明本赛题三个部分分别考察参赛者的什么能力。",
+      "input": {
+        "corpus_dir": "corpus/"
+      },
+      "expected_output_type": "json_text"
+    },
+    {
+      "task_id": "case_05_hard_data_qa",
+      "module": "data_qa",
+      "question": "按 Store 和月份聚合，找出月均 Sales 最高的前 10 个 Store-Month 组合。",
+      "input": {
+        "csv_path": "data/train.csv"
+      },
+      "expected_output_type": "json_text",
+      "answer_key": "top10_store_month_avg_sales"
+    }
+  ]
+}

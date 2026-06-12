@@ -29,7 +29,6 @@ from dify_support.baseline_service import (  # noqa: E402
     doc_qa,
     health,
     predict_sales_pipeline,
-    visualize,
     generate_report_mock,
 )
 from evaluator.eval_part1_prediction import evaluate_prediction  # noqa: E402
@@ -45,7 +44,6 @@ def main() -> None:
         "predict_sales_pipeline",
         "doc_qa",
         "data_qa",
-        "visualize",
         "generate_report_mock",
     }
     operations = {
@@ -82,15 +80,8 @@ def main() -> None:
 
     doc = doc_qa(QuestionRequest(question="第一部分评价指标是什么？"))
     data = data_qa(QuestionRequest(question="训练集中平均销售额是多少？"))
-    chart = visualize(
-        QuestionRequest(
-            question="生成销售额分布图",
-            csv_path=str(ROOT_DIR / "source_data" / "train.csv"),
-            output_dir=str(output_dir / "charts"),
-        )
-    )
     report = generate_report_mock(ReportRequest(output_dir=str(output_dir / "report")))
-    for response in [doc, data, chart, report]:
+    for response in [doc, data, report]:
         assert response["status"] == "success", response
 
     summary = {
@@ -101,7 +92,6 @@ def main() -> None:
             "part1 evaluator integration",
             "doc_qa endpoint",
             "data_qa endpoint",
-            "visualize endpoint",
             "mock agent endpoint",
         ],
         "part1_metrics": metrics,

@@ -59,7 +59,6 @@ python dify_support/smoke_test.py
 ```text
 outputs/smoke_test/smoke_test_summary.json
 outputs/smoke_test/part1/result.csv
-outputs/smoke_test/charts/*.png
 outputs/smoke_test/report/baseline_report.md
 ```
 
@@ -102,11 +101,10 @@ http://127.0.0.1:8001
 predict_sales_pipeline
 doc_qa
 data_qa
-visualize
 generate_report_mock
 ```
 
-正式比赛只要求前四个。
+正式比赛只要求 `predict_sales_pipeline`、`doc_qa` 和 `data_qa`。
 
 ## 6. 创建 Dify 参考 Workflow
 
@@ -116,9 +114,8 @@ generate_report_mock
 2. Tool：调用 `predict_sales_pipeline`；
 3. Tool：调用 `doc_qa`；
 4. Tool：调用 `data_qa`；
-5. Tool：调用 `visualize`；
-6. LLM：整合工具结果，生成报告；
-7. End：输出报告文本、工具调用摘要、文件路径。
+5. LLM：整合工具结果，生成报告；
+6. End：输出报告文本、工具调用摘要、文件路径。
 
 出题方可基于 baseline 服务先创建一个低分但可运行的参考应用，用于验证 Dify 环境。
 

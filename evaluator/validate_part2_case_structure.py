@@ -16,13 +16,16 @@ def validate_case(case_dir: Path):
             data = json.loads(q_path.read_text(encoding="utf-8"))
             if "case_id" not in data:
                 errors.append("questions.json missing case_id")
-            if "tasks" not in data or len(data["tasks"]) != 3:
-                errors.append("questions.json should contain exactly 3 tasks")
+            if "tasks" not in data or len(data["tasks"]) != 2:
+                errors.append("questions.json should contain exactly 2 tasks")
             else:
                 modules = [t.get("module") for t in data["tasks"]]
-                for required in ["doc_qa", "data_qa", "visualize"]:
+                for required in ["doc_qa", "data_qa"]:
                     if required not in modules:
                         errors.append(f"Missing module {required}")
+                unexpected = sorted(set(modules) - {"doc_qa", "data_qa"})
+                for module in unexpected:
+                    errors.append(f"Unexpected module {module}")
         except Exception as e:
             errors.append(f"Invalid questions.json: {e}")
 

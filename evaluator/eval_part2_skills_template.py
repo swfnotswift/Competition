@@ -5,7 +5,7 @@
 1. 该脚本是结构模板，不绑定具体 MCP Client。
 2. 你需要根据最终选定的 MCP 调用方式或 Dify 工具调用方式，补全 call_tool 函数。
 3. 数据问答可以与 gold_answers.json 自动比对。
-4. 文档问答和可视化建议保留人工复核入口。
+4. 文档问答建议保留人工复核入口。
 """
 
 import argparse
@@ -20,7 +20,6 @@ def call_tool(tool_name: str, payload: dict) -> dict:
     tool_name:
       - doc_qa
       - data_qa
-      - visualize
     """
     raise NotImplementedError("请接入实际 MCP/Dify 工具调用逻辑。")
 

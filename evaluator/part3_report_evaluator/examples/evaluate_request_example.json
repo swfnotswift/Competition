@@ -1,0 +1,16 @@
+{
+  "report_path": "evaluator/part3_report_evaluator/examples/sample_report.md",
+  "run_log_path": null,
+  "questions_path": "Part3/case_03_hard/questions.json",
+  "gold_answer_path": "Part3/case_03_hard/gold_answer_template.json",
+  "result_csv_path": null,
+  "output_path": "outputs/part3/sample_report_eval_result.json",
+  "llm": {
+    "base_url": "http://127.0.0.1:8000/v1",
+    "api_key": "YOUR_API_KEY",
+    "model": "judge-model-name",
+    "temperature": 0,
+    "timeout_seconds": 120,
+    "max_tokens": 4096
+  }
+}

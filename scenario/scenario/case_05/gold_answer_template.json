@@ -1,0 +1,19 @@
+{
+  "case_id": "case_05_hard",
+  "difficulty": "hard",
+  "doc_qa": {
+    "answer": "第一部分考察销售额预测 Pipeline 的建模、推理和 MCP 发布能力；第二部分考察文档问答和数据问答技能工具开发能力；第三部分考察智能体调用工具、整合结果并生成完整研究报告的能力。",
+    "keywords": [
+      "预测 Pipeline",
+      "MCP",
+      "文档问答",
+      "数据问答",
+      "智能体",
+      "研究报告"
+    ]
+  },
+  "data_qa": {
+    "answer_key": "top10_store_month_avg_sales",
+    "note": "请运行 scripts/generate_gold_answers.py 基于真实 train.csv 自动生成该部分标准答案。"
+  }
+}

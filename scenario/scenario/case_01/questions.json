@@ -1,0 +1,25 @@
+{
+  "case_id": "case_01_easy",
+  "difficulty": "easy",
+  "tasks": [
+    {
+      "task_id": "case_01_easy_doc_qa",
+      "module": "doc_qa",
+      "question": "本赛题第一部分使用什么评价指标？该指标越大越好吗？",
+      "input": {
+        "corpus_dir": "corpus/"
+      },
+      "expected_output_type": "json_text"
+    },
+    {
+      "task_id": "case_01_easy_data_qa",
+      "module": "data_qa",
+      "question": "train.csv 中 Sales 最大的一条样本的 Id、Store、Date、Sales 分别是多少？",
+      "input": {
+        "csv_path": "data/train.csv"
+      },
+      "expected_output_type": "json_text",
+      "answer_key": "max_sales_row"
+    }
+  ]
+}

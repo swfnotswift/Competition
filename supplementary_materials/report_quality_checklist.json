@@ -6,14 +6,12 @@
     "预测 Pipeline 方法与结果",
     "文档问答结果",
     "数据问答结果",
-    "数据可视化结果",
     "综合结论与业务建议"
   ],
   "required_tool_calls": [
     "predict_sales_pipeline",
     "doc_qa",
-    "data_qa",
-    "visualize"
+    "data_qa"
   ],
   "required_outputs": [
     "final_report.docx",

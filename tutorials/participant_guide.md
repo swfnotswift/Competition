@@ -7,7 +7,7 @@
 最终提交物分三部分：
 
 1. 预测 Pipeline：输入 `unlabelled.csv`，输出 `result.csv`；
-2. Skills/OpenAPI 工具：实现文档问答、数据问答、数据可视化；
+2. Skills/OpenAPI 工具：实现文档问答和数据问答；
 3. Dify 智能体应用：调用前两部分工具，生成销售额预测研究报告。
 
 推荐最终结构：
@@ -107,14 +107,13 @@ Id,Sales
 - `Sales` 必须是非负数；
 - 不能输出额外列。
 
-## 6. 实现三个 Skills/OpenAPI 工具
+## 6. 实现两个 Skills/OpenAPI 工具
 
 必须实现：
 
 ```text
 POST /doc_qa
 POST /data_qa
-POST /visualize
 ```
 
 `doc_qa` 示例：
@@ -132,16 +131,6 @@ POST /visualize
 {
   "question": "训练集中平均销售额是多少？",
   "csv_path": "source_data/train.csv"
-}
-```
-
-`visualize` 示例：
-
-```json
-{
-  "question": "生成销售额分布图",
-  "csv_path": "source_data/train.csv",
-  "output_dir": "outputs/charts"
 }
 ```
 
@@ -167,7 +156,6 @@ http://127.0.0.1:8001
 predict_sales_pipeline
 doc_qa
 data_qa
-visualize
 ```
 
 ## 8. 搭建 Dify Workflow
@@ -178,14 +166,13 @@ visualize
 2. Tool：调用 `predict_sales_pipeline`；
 3. Tool：调用 `doc_qa`；
 4. Tool：调用 `data_qa`；
-5. Tool：调用 `visualize`；
-6. LLM：整合结果生成报告；
-7. End：输出报告文本、文件路径和工具调用摘要。
+5. LLM：整合结果生成报告；
+6. End：输出报告文本、文件路径和工具调用摘要。
 
 建议在提示词中明确要求：
 
 - 只引用工具返回的预测结果和统计结果；
-- 报告必须包含任务理解、数据说明、预测方法、预测结果、问答分析、可视化分析、结论建议；
+- 报告必须包含任务理解、数据说明、预测方法、预测结果、问答分析、结论建议；
 - 输出工具调用摘要，便于评测。
 
 ## 9. 导出 Dify 应用
@@ -234,7 +221,7 @@ curl -X POST http://127.0.0.1:8001/data_qa `
 - 工具服务可启动；
 - OpenAPI 文件中的 server URL 可被 Dify 访问；
 - `predict_sales_pipeline` 能生成合法 `result.csv`；
-- `doc_qa`、`data_qa`、`visualize` 都能返回 `status=success`；
+- `doc_qa`、`data_qa` 都能返回 `status=success`；
 - Dify Workflow 确实调用了工具，而不是只靠大模型生成；
 - 已导出 `dify_app_export.yml`；
 - README 写清启动命令、端口、依赖、模型文件位置。

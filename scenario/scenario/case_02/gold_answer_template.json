@@ -1,0 +1,18 @@
+{
+  "case_id": "case_02_easy",
+  "difficulty": "easy",
+  "doc_qa": {
+    "answer": "result.csv 必须包含 Id 和 Sales 两列，Id 需要与 unlabeled.csv 一一对应，Sales 为非负预测销售额，不得添加额外字段，不得改变样本顺序。",
+    "keywords": [
+      "Id",
+      "Sales",
+      "非负",
+      "不得添加额外字段",
+      "不得改变样本顺序"
+    ]
+  },
+  "data_qa": {
+    "answer_key": "dataset_summary_with_date_range",
+    "note": "请运行 scripts/generate_gold_answers.py 基于真实 train.csv 自动生成该部分标准答案。"
+  }
+}

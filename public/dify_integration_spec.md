@@ -11,7 +11,6 @@ Dify Workflow / Chatflow
   -> OpenAPI Tool: predict_sales_pipeline
   -> OpenAPI Tool: doc_qa
   -> OpenAPI Tool: data_qa
-  -> OpenAPI Tool: visualize
   -> final report + run_log
 ```
 
@@ -60,7 +59,6 @@ http://127.0.0.1:8001
 | 预测 Pipeline | `/predict_sales_pipeline` | `predict_sales_pipeline` | 输入 unlabelled.csv，输出 result.csv |
 | 文档问答 | `/doc_qa` | `doc_qa` | 基于赛题文档回答问题 |
 | 数据问答 | `/data_qa` | `data_qa` | 基于 CSV 数据回答统计问题 |
-| 数据可视化 | `/visualize` | `visualize` | 生成图表文件 |
 
 可选接口：
 
@@ -128,10 +126,6 @@ Dify 应用最终应输出结构化信息，至少能被评测器解析到：
     },
     {
       "tool": "data_qa",
-      "status": "success"
-    },
-    {
-      "tool": "visualize",
       "status": "success"
     }
   ]

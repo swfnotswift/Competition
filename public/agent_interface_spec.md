@@ -46,8 +46,7 @@ openapi_tools.yaml
   "tool_endpoints": {
     "predict_sales_pipeline": "http://...",
     "doc_qa": "http://...",
-    "data_qa": "http://...",
-    "visualize": "http://..."
+    "data_qa": "http://..."
   },
   "output_dir": "path/to/outputs/"
 }
@@ -59,7 +58,6 @@ openapi_tools.yaml
 predict_sales_pipeline
 doc_qa
 data_qa
-visualize
 ```
 
 如果参赛者直接提交 Dify App API，而不是 wrapper，需要在 README 中说明如何从 Dify 输出中还原 `report_path` 和 `run_log_path`。
@@ -74,9 +72,8 @@ visualize
 2. Tool：调用 `predict_sales_pipeline`；
 3. Tool：调用 `doc_qa`；
 4. Tool：调用 `data_qa`；
-5. Tool：调用 `visualize`；
-6. LLM：整合工具结果生成报告；
-7. End：输出报告内容、报告路径和工具调用摘要。
+5. LLM：整合工具结果生成报告；
+6. End：输出报告内容、报告路径和工具调用摘要。
 
 详细规则见 `dify_integration_spec.md`。
 
@@ -119,7 +116,6 @@ visualize
 | predict_sales_pipeline | 第一部分 | 对 unlabelled.csv 执行完整预测 Pipeline 并生成 result.csv |
 | doc_qa | 第二部分 | 回答文档问答题 |
 | data_qa | 第二部分 | 回答数据问答题 |
-| visualize | 第二部分 | 生成数据可视化图表 |
 
 ---
 

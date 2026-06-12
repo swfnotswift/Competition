@@ -11,8 +11,7 @@
   "tool_endpoints": {
     "predict_sales_pipeline": "http://127.0.0.1:8001/predict_sales_pipeline",
     "doc_qa": "http://127.0.0.1:8001/doc_qa",
-    "data_qa": "http://127.0.0.1:8001/data_qa",
-    "visualize": "http://127.0.0.1:8001/visualize"
+    "data_qa": "http://127.0.0.1:8001/data_qa"
   },
   "output_dir": "outputs/part3/"
 }

@@ -1,0 +1,25 @@
+{
+  "case_id": "test_02_easy",
+  "difficulty": "easy",
+  "tasks": [
+    {
+      "task_id": "test_02_easy_doc_qa",
+      "module": "doc_qa",
+      "question": "预测结果文件必须包含哪两列？",
+      "input": {
+        "corpus_dir": "corpus/"
+      },
+      "expected_output_type": "json_text"
+    },
+    {
+      "task_id": "test_02_easy_data_qa",
+      "module": "data_qa",
+      "question": "分别计算 StoreType 不同取值下的平均 Sales。",
+      "input": {
+        "csv_path": "data/train.csv"
+      },
+      "expected_output_type": "json_text",
+      "answer_key": "avg_sales_by_store_type"
+    }
+  ]
+}

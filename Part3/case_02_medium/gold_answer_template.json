@@ -1,0 +1,26 @@
+{
+  "case_id": "part3_case_02_medium",
+  "difficulty": "medium",
+  "doc_qa": {
+    "answer": "overview 中说明，train.csv 是带标签的训练数据文件，包含历史销售记录及真实销售额 Sales；unlabelled.csv 是待预测数据文件，不包含真实销售额 Sales，参赛者需要为其中每条样本预测 Sales；result.csv 是预测 Pipeline MCP 生成的预测结果文件，必须包含 Id 和 Sales 两列。Sales 表示某一门店在某一天的销售额，在 result.csv 中应为非负预测销售额。",
+    "keywords": [
+      "train.csv",
+      "带标签",
+      "unlabelled.csv",
+      "不包含真实销售额 Sales",
+      "result.csv",
+      "Id",
+      "Sales",
+      "非负"
+    ]
+  },
+  "data_qa": {
+    "answer_key": "promo_comparison",
+    "answer": {
+      "mean_sales_promo_0": 4395.015455140362,
+      "mean_sales_promo_1": 7969.0522195742615,
+      "uplift_ratio": 0.8132023199722188
+    },
+    "note": "该标准答案由 evaluator/generate_gold_answers.py 基于 source_data/train.csv 生成。"
+  }
+}

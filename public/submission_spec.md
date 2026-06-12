@@ -36,7 +36,6 @@ submission/
 │   ├── server.py
 │   ├── doc_qa.py
 │   ├── data_qa.py
-│   ├── visualize.py
 │   ├── outputs/
 │   └── README.md
 │
@@ -146,14 +145,13 @@ Id,Sales
 
 ### 4.1 提交内容
 
-第二部分应包含文档问答、数据问答和数据可视化工具。
+第二部分应包含文档问答和数据问答工具。
 
 建议至少提供以下工具：
 
 ```text
 doc_qa
 data_qa
-visualize
 ```
 
 若基于 Dify 平台参赛，必须同时提供 OpenAPI 工具定义文件，并保证以下 operationId 可被 Dify 导入：
@@ -162,7 +160,6 @@ visualize
 predict_sales_pipeline
 doc_qa
 data_qa
-visualize
 ```
 
 参考 `dify_support/openapi_tools.yaml`。
@@ -185,12 +182,6 @@ visualize
 ```json
 {
   "answer": "本赛题第一部分使用 RMSPE 作为评价指标，RMSPE 越低越好。",
-  "evidence": [
-    {
-      "source": "overview.txt",
-      "text": "证据文本"
-    }
-  ],
   "status": "success",
   "message": ""
 }
@@ -220,35 +211,6 @@ visualize
   "message": ""
 }
 ```
-
-### 4.4 visualize
-
-用于生成数据可视化图表。
-
-推荐输入：
-
-```json
-{
-  "question": "绘制 Sales 分布直方图。",
-  "csv_path": "data/train.csv",
-  "output_dir": "outputs/charts/"
-}
-```
-
-推荐输出：
-
-```json
-{
-  "chart_path": "outputs/charts/sales_distribution.png",
-  "chart_type": "histogram",
-  "used_fields": ["Sales"],
-  "description": "图表说明",
-  "status": "success",
-  "message": ""
-}
-```
-
----
 
 ## 5. 第三部分提交要求：智能体应用
 
@@ -294,7 +256,7 @@ visualize
 .md
 ```
 
-若输出为 `.md`，应保证图表路径和内容可被评测系统读取。
+若输出为 `.md`，应保证引用的本地文件路径和内容可被评测系统读取。
 
 ---
 
@@ -367,7 +329,6 @@ docker-compose.yml
 [ ] result.csv 只包含 Id 和 Sales 两列
 [ ] 第二部分 doc_qa 工具可以调用
 [ ] 第二部分 data_qa 工具可以调用
-[ ] 第二部分 visualize 工具可以生成图表
 [ ] 第三部分智能体可以调用前两部分工具
 [ ] 智能体可以生成完整研究报告
 [ ] README.md 已说明所有启动与调用方式

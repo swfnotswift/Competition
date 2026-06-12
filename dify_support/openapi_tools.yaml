@@ -78,19 +78,6 @@ paths:
       responses:
         "200":
           description: Data QA response
-  /visualize:
-    post:
-      operationId: visualize
-      summary: Generate a chart for a CSV data question
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/QuestionRequest"
-      responses:
-        "200":
-          description: Visualization response
   /generate_report_mock:
     post:
       operationId: generate_report_mock

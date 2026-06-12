@@ -28,7 +28,6 @@ REQUIRED_TOOL_CALLS = [
     "predict_sales_pipeline",
     "doc_qa",
     "data_qa",
-    "visualize",
 ]
 
 

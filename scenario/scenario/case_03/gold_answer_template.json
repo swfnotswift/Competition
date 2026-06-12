@@ -1,0 +1,17 @@
+{
+  "case_id": "case_03_easy",
+  "difficulty": "easy",
+  "doc_qa": {
+    "answer": "unlabeled.csv 不包含 Sales 字段。参赛者需要根据其中的特征为每条样本预测 Sales，并生成 result.csv。",
+    "keywords": [
+      "unlabeled.csv",
+      "不包含 Sales",
+      "预测 Sales",
+      "result.csv"
+    ]
+  },
+  "data_qa": {
+    "answer_key": "closed_store_count_ratio",
+    "note": "请运行 scripts/generate_gold_answers.py 基于真实 train.csv 自动生成该部分标准答案。"
+  }
+}

@@ -53,13 +53,11 @@ part2:
   tools:
     doc_qa: "doc_qa"
     data_qa: "data_qa"
-    visualize: "visualize"
 
   case_score:
     total_per_case: 4.0
-    doc_qa: 1.2
-    data_qa: 1.2
-    visualize: 1.6
+    doc_qa: 2.0
+    data_qa: 2.0
 
   # 第二部分 Skills/MCP 服务地址，按实际部署修改。
   skill_server_url: "http://127.0.0.1:8001"
@@ -115,4 +113,3 @@ dify:
     - predict_sales_pipeline
     - doc_qa
     - data_qa
-    - visualize

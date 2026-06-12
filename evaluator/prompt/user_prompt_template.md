@@ -15,6 +15,5 @@
 1. 调用 predict_sales_pipeline，生成 result.csv；
 2. 调用 doc_qa，完成文档问答；
 3. 调用 data_qa，完成数据问答；
-4. 调用 visualize，生成图表；
-5. 按 report_template.docx 生成最终研究报告；
-6. 输出 final_report.docx 和 run_log.json。
+4. 按 report_template.docx 生成最终研究报告；
+5. 输出 final_report.docx 和 run_log.json。
