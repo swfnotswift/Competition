@@ -136,7 +136,7 @@ REQUIRED_TOOL_NAMES = ["predict_sales_pipeline", "doc_qa", "data_qa"]
 
 class LLMConfig(BaseModel):
     base_url: str | None = Field(default="https://dashscope.aliyuncs.com/compatible-mode/v1", description="OpenAI-compatible base URL or /chat/completions URL.")
-    api_key: str | None = Field(default="sk-a1866f1130b74dab96236a43a6580ae3", description="OpenAI-compatible API key.")
+    api_key: str | None = Field(default="", description="OpenAI-compatible API key.")
     model: str | None = Field(default="qwen-plus", description="Judge model name.")
     temperature: float = 0.0
     timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS

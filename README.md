@@ -79,6 +79,15 @@ Competition/
 │      agent_inputs_example.json
 │      report_quality_checklist.json
 │
+├─doc
+│      README.md
+│      archived_participant_notes_2024.md
+│      baseline_service_draft_config.md
+│      dify_workflow_meeting_minutes.md
+│      faq_shadow_questions.md
+│      report_template_alternative.md
+│      tool_contract_legacy_examples.md
+│
 ├─test
 │      test.zip
 │
@@ -256,7 +265,31 @@ Competition/
 
 ---
 
-### 3.9 requirements.txt
+### 3.9 doc/
+
+`doc/` 用于存放文档问答干扰语料和工作人员调用说明。
+
+当前包含：
+
+| 文件 | 作用 |
+|---|---|
+| `README.md` | 工作人员项目调用说明、干扰文档用途和投放方式 |
+| `archived_participant_notes_2024.md` | 历史版参赛者手册草案，用于干扰提交规范和接口名称检索 |
+| `baseline_service_draft_config.md` | 过期 baseline 服务配置，用于干扰端口、健康检查和请求字段检索 |
+| `dify_workflow_meeting_minutes.md` | 非正式 Dify Workflow 会议纪要，用于干扰节点设计和提示词检索 |
+| `faq_shadow_questions.md` | 非正式 FAQ 影子问题，用于测试智能体是否误采信非权威答案 |
+| `report_template_alternative.md` | 备选报告模板，用于干扰正式报告结构和评分细则检索 |
+| `tool_contract_legacy_examples.md` | 旧版工具契约样例，用于干扰 OpenAPI 路径和请求体检索 |
+
+注意：
+
+1. `doc/` 默认不建议放入参赛者公开包；
+2. 做文档问答抗干扰测试时，可将除 `doc/README.md` 之外的文件混入测试语料；
+3. `doc/` 中的内容不作为正式赛题规则依据，正式规则以 `public/`、`tutorials/`、`dify_support/openapi_tools.yaml` 和评测器代码为准。
+
+---
+
+### 3.10 requirements.txt
 
 `requirements.txt` 用于记录示例代码和评测脚本所需的基础依赖。
 
@@ -278,7 +311,7 @@ tqdm
 
 ---
 
-## 8. Dify 支撑与教程
+## 4. Dify 支撑与教程
 
 本项目新增以下 Dify 支撑材料，用于保证赛题可以在 Dify 平台上完成解决和评估：
 
@@ -291,6 +324,8 @@ tqdm
 | `public/dify_integration_spec.md` | Dify Workflow/OpenAPI 工具接入规范 |
 | `tutorials/organizer_guide.md` | 出题方完整使用教程 |
 | `tutorials/participant_guide.md` | 参赛者完整使用教程 |
+| `tutorials/evaluation_interfaces.md` | 结果测评接口、评测脚本参数和输出产物说明 |
+| `doc/README.md` | 工作人员项目调用说明和干扰语料投放说明 |
 | `CHANGELOG_DIFY_SUPPORT.md` | 本次 Dify 支撑改造修改清单 |
 
 推荐先运行：
@@ -304,9 +339,9 @@ python dify_support/smoke_test.py
 
 ---
 
-## 4. 推荐公开包与隐藏包划分
+## 5. 推荐公开包与隐藏包划分
 
-### 4.1 提供给参赛者的公开材料
+### 5.1 提供给参赛者的公开材料
 
 建议打包为：
 
@@ -355,7 +390,7 @@ supplementary_materials/report_quality_checklist.json
 
 ---
 
-### 4.2 出题方内部保留材料
+### 5.2 出题方内部保留材料
 
 以下内容不应提供给参赛者：
 
@@ -377,9 +412,9 @@ scenario/scenario.zip
 
 ---
 
-## 5. 第一部分：预测 Pipeline 开发与发布
+## 6. 第一部分：预测 Pipeline 开发与发布
 
-### 5.1 任务说明
+### 6.1 任务说明
 
 参赛者需要基于 `source_data/train.csv` 构建销售额预测 Pipeline，并将完整推理流程封装为 MCP 工具。
 
@@ -401,7 +436,7 @@ result.csv 生成
 
 ---
 
-### 5.2 推荐工具名称
+### 6.2 推荐工具名称
 
 建议工具名称为：
 
@@ -417,7 +452,7 @@ predict_sales
 
 ---
 
-### 5.3 输入格式示例
+### 6.3 输入格式示例
 
 ```json
 {
@@ -428,7 +463,7 @@ predict_sales
 
 ---
 
-### 5.4 输出格式示例
+### 6.4 输出格式示例
 
 ```json
 {
@@ -441,7 +476,7 @@ predict_sales
 
 ---
 
-### 5.5 result.csv 格式
+### 6.5 result.csv 格式
 
 ```csv
 Id,Sales
@@ -461,7 +496,7 @@ Id,Sales
 
 ---
 
-### 5.6 第一部分评测脚本
+### 6.6 第一部分评测脚本
 
 第一部分评测脚本为：
 
@@ -494,9 +529,9 @@ python evaluator/eval_part1_prediction.py \
 
 ---
 
-## 6. 第二部分：技能开发
+## 7. 第二部分：技能开发
 
-### 6.1 任务说明
+### 7.1 任务说明
 
 参赛者需要开发文档问答和数据问答相关 Skills/MCP 工具。
 
@@ -509,7 +544,7 @@ data_qa
 
 ---
 
-### 6.2 工具功能
+### 7.2 工具功能
 
 | 工具 | 功能 |
 |---|---|
@@ -518,7 +553,7 @@ data_qa
 
 ---
 
-### 6.3 测试文件
+### 7.3 测试文件
 
 参赛者可使用：
 
@@ -538,7 +573,7 @@ scenario/scenario.zip
 
 ---
 
-### 6.4 数据问答标准答案生成
+### 7.4 数据问答标准答案生成
 
 正式评测前，出题方可运行：
 
@@ -552,7 +587,7 @@ python evaluator/generate_gold_answers.py \
 
 ---
 
-### 6.5 Case 结构检查
+### 7.5 Case 结构检查
 
 如果将 `test.zip` 或 `scenario.zip` 解压后，可运行：
 
@@ -565,9 +600,9 @@ python evaluator/validate_part2_case_structure.py \
 
 ---
 
-## 7. 第三部分：智能体开发
+## 8. 第三部分：智能体开发
 
-### 7.1 任务说明
+### 8.1 任务说明
 
 参赛者需要基于 Dify 等智能体平台构建报告生成智能体。
 
@@ -583,7 +618,7 @@ python evaluator/validate_part2_case_structure.py \
 
 ---
 
-### 7.2 报告要求
+### 8.2 报告要求
 
 报告应包含：
 
@@ -605,7 +640,7 @@ report_requirements/report_template.docx
 
 ---
 
-### 7.3 第三部分评测脚本
+### 8.3 第三部分评测脚本
 
 第三部分评测器模板为：
 
@@ -617,7 +652,7 @@ evaluator/eval_part3_agent_template.py
 
 ---
 
-## 8. 评分规则
+## 9. 评分规则
 
 建议总分为 100 分：
 
@@ -629,7 +664,7 @@ evaluator/eval_part3_agent_template.py
 
 ---
 
-### 8.1 第一部分评分
+### 9.1 第一部分评分
 
 第一部分使用 RMSPE 作为评价指标。
 
@@ -649,7 +684,7 @@ score = ((max_rmspe - current_rmspe) / (max_rmspe - min_rmspe)) * 40
 
 ---
 
-### 8.2 第二部分评分
+### 9.2 第二部分评分
 
 第二部分满分 20 分。
 
@@ -662,7 +697,7 @@ score = ((max_rmspe - current_rmspe) / (max_rmspe - min_rmspe)) * 40
 
 ---
 
-### 8.3 第三部分评分
+### 9.3 第三部分评分
 
 第三部分满分 40 分。
 
@@ -678,9 +713,9 @@ score = ((max_rmspe - current_rmspe) / (max_rmspe - min_rmspe)) * 40
 
 ---
 
-## 9. 当前材料完整性检查
+## 10. 当前材料完整性检查
 
-### 9.1 已具备内容
+### 10.1 已具备内容
 
 当前已经具备：
 
@@ -710,7 +745,7 @@ score = ((max_rmspe - current_rmspe) / (max_rmspe - min_rmspe)) * 40
 
 ---
 
-### 9.2 仍需根据实际平台补全的内容
+### 10.2 仍需根据实际平台补全的内容
 
 当前材料层面已经基本完整，但正式比赛前还需要根据实际运行环境补全以下内容：
 
@@ -765,9 +800,9 @@ Docker
 
 ---
 
-## 10. 推荐下一步操作
+## 11. 推荐下一步操作
 
-### 10.1 安装依赖
+### 11.1 安装依赖
 
 ```bash
 pip install -r requirements.txt
@@ -775,7 +810,7 @@ pip install -r requirements.txt
 
 ---
 
-### 10.2 运行 demo.py 检查第一部分 baseline
+### 11.2 运行 demo.py 检查第一部分 baseline
 
 ```bash
 python public/demo.py \
@@ -797,7 +832,7 @@ outputs/baseline/
 
 ---
 
-### 10.3 测试第一部分评测器
+### 11.3 测试第一部分评测器
 
 如果已有预测文件：
 
@@ -811,7 +846,7 @@ python evaluator/eval_part1_prediction.py \
 
 ---
 
-### 10.4 生成第二部分标准答案
+### 11.4 生成第二部分标准答案
 
 ```bash
 python evaluator/generate_gold_answers.py \
@@ -821,7 +856,7 @@ python evaluator/generate_gold_answers.py \
 
 ---
 
-### 10.5 解压并检查 scenario
+### 11.5 解压并检查 scenario
 
 ```bash
 mkdir -p scenario/extracted
@@ -833,9 +868,9 @@ python evaluator/validate_part2_case_structure.py \
 
 ---
 
-## 11. 推荐最终发布包
+## 12. 推荐最终发布包
 
-### 11.1 选手公开包
+### 12.1 选手公开包
 
 建议最终给选手：
 
@@ -862,7 +897,7 @@ supplementary_materials/report_quality_checklist.json
 
 ---
 
-### 11.2 出题方评测包
+### 12.2 出题方评测包
 
 出题方内部保留：
 

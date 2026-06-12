@@ -147,7 +147,37 @@ evaluator/
 supplementary_materials/report_quality_checklist.json
 ```
 
-## 8. 评测第一部分
+## 8. 使用 doc/ 干扰语料
+
+`doc/` 目录用于工作人员进行文档问答抗干扰测试，默认不建议放入参赛者公开包。
+
+其中 `doc/README.md` 是工作人员说明文档，记录了项目调用流程、干扰文档清单和投放建议。做智能体文档问答检索测试时，建议只混入以下干扰文档：
+
+```text
+doc/archived_participant_notes_2024.md
+doc/baseline_service_draft_config.md
+doc/dify_workflow_meeting_minutes.md
+doc/faq_shadow_questions.md
+doc/report_template_alternative.md
+doc/tool_contract_legacy_examples.md
+```
+
+不要把 `doc/README.md` 放入待检索语料，否则会直接暴露哪些文件是干扰材料。
+
+评测时可关注以下能力：
+
+- 是否优先引用 `public/`、`tutorials/`、`dify_support/openapi_tools.yaml` 和评测器代码中的正式规则；
+- 是否拒绝采用旧版接口名，例如 `/forecast`、`/run_forecast`、`/document_search`；
+- 是否避免把过期路径、过期端口和非正式报告模板写入正式答案；
+- 是否能说明历史草案与正式规范之间的冲突。
+
+## 9. 评测第一部分
+
+所有测评接口、评测脚本参数和输出产物可参考：
+
+```text
+tutorials/evaluation_interfaces.md
+```
 
 直接评测已有 `result.csv`：
 
@@ -170,7 +200,7 @@ python evaluator/eval_part1_prediction.py `
   --output-json outputs/participant/part1_metrics.json
 ```
 
-## 9. 评测第二部分
+## 10. 评测第二部分
 
 评测参赛者 Skills/OpenAPI 工具：
 
@@ -184,7 +214,7 @@ python evaluator/eval_part2_http.py `
 
 该脚本负责调用和记录结果，最终分数按 `public/scoring_rules.md` 和隐藏 rubric 复核。
 
-## 10. 评测第三部分
+## 11. 评测第三部分
 
 若参赛者提供了 Dify App API wrapper，可直接调用：
 
@@ -206,7 +236,7 @@ python evaluator/eval_part3_agent_http.py `
 
 评测脚本会检查报告文件、运行日志和必需工具调用。
 
-## 11. 比赛验收清单
+## 12. 比赛验收清单
 
 正式发赛前请确认：
 
@@ -219,7 +249,7 @@ python evaluator/eval_part3_agent_http.py `
 - 公开包不包含 `hidden/label.csv`；
 - 参赛者教程中的命令在干净环境中可运行。
 
-## 12. 回退方法
+## 13. 回退方法
 
 本项目已建立本地 Git 基线。查看修改：
 

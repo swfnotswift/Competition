@@ -1,0 +1,80 @@
+{
+  "case_01_easy_doc_qa": {
+    "status": "success",
+    "answer": "（填写对该问题的完整回答）"
+  },
+  "case_01_easy_data_qa": {
+    "status": "success",
+    "answer": "（填写对该问题的完整回答）",
+    "result": {
+      "max_sales_row": {
+        "Id": 0,
+        "Store": 0,
+        "Date": "YYYY-MM-DD",
+        "Sales": 0
+      }
+    }
+  },
+
+  "case_02_easy_doc_qa": {
+    "status": "success",
+    "answer": "（填写对该问题的完整回答）"
+  },
+  "case_02_easy_data_qa": {
+    "status": "success",
+    "answer": "（填写对该问题的完整回答）",
+    "result": {
+      "dataset_summary_with_date_range": {
+        "row_count": 0,
+        "store_count": 0,
+        "date_min": "YYYY-MM-DD",
+        "date_max": "YYYY-MM-DD"
+      }
+    }
+  },
+
+  "case_03_easy_doc_qa": {
+    "status": "success",
+    "answer": "（填写对该问题的完整回答）"
+  },
+  "case_03_easy_data_qa": {
+    "status": "success",
+    "answer": "（填写对该问题的完整回答）",
+    "result": {
+      "closed_store_count_ratio": {
+        "count": 0,
+        "ratio": 0.0
+      }
+    }
+  },
+
+  "case_04_medium_doc_qa": {
+    "status": "success",
+    "answer": "（填写对该问题的完整回答）"
+  },
+  "case_04_medium_data_qa": {
+    "status": "success",
+    "answer": "（填写对该问题的完整回答）",
+    "result": {
+      "promo_comparison": {
+        "promo_avg_sales": 0.0,
+        "non_promo_avg_sales": 0.0,
+        "lift_ratio": 0.0
+      }
+    }
+  },
+
+  "case_05_hard_doc_qa": {
+    "status": "success",
+    "answer": "（填写对该问题的完整回答）"
+  },
+  "case_05_hard_data_qa": {
+    "status": "success",
+    "answer": "（填写对该问题的完整回答）",
+    "result": {
+      "top10_store_month_avg_sales": [
+        { "Store": 0, "Month": "YYYY-MM", "avg_sales": 0.0 }
+      ]
+    }
+  }
+}
