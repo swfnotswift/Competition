@@ -1,0 +1,25 @@
+{
+  "case_id": "part3_case_03_hard",
+  "difficulty": "hard",
+  "tasks": [
+    {
+      "task_id": "part3_case_03_hard_doc_qa",
+      "module": "doc_qa",
+      "question": "根据 overview，为什么本赛题不是单纯提交预测结果文件的传统数据科学竞赛？请综合说明三部分任务如何围绕销售额预测形成完整智能体应用。",
+      "input": {
+        "corpus_dir": "corpus/"
+      },
+      "expected_output_type": "json_text"
+    },
+    {
+      "task_id": "part3_case_03_hard_data_qa",
+      "module": "data_qa",
+      "question": "按 Store 和月份聚合，找出月均 Sales 最高的前 10 个 Store-Month 组合。",
+      "input": {
+        "csv_path": "data/train.csv"
+      },
+      "expected_output_type": "json_text",
+      "answer_key": "top10_store_month_avg_sales"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "test_03_medium",
+  "difficulty": "medium",
+  "doc_qa": {
+    "answer": "不需要额外合并 store.csv；当前赛题数据已经包含 StoreType、Assortment、CompetitionDistance 等门店属性字段。",
+    "keywords": [
+      "不需要",
+      "store.csv",
+      "StoreType",
+      "Assortment",
+      "CompetitionDistance",
+      "门店属性"
+    ]
+  },
+  "data_qa": {
+    "answer_key": "missing_top3",
+    "note": "请运行 evaluator/generate_gold_answers.py 基于真实 train.csv 自动生成该部分标准答案。"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "part3_case_01_easy",
+  "difficulty": "easy",
+  "doc_qa": {
+    "answer": "根据 overview，参赛者需要完成三部分任务：预测 Pipeline 开发与发布、技能开发、智能体开发。",
+    "keywords": [
+      "预测 Pipeline 开发与发布",
+      "技能开发",
+      "智能体开发"
+    ]
+  },
+  "data_qa": {
+    "answer_key": "dataset_summary",
+    "answer": {
+      "row_count": 970379,
+      "store_count": 1115
+    },
+    "note": "该标准答案基于 organizer/public/source_data/train.csv 生成。"
+  }
+}

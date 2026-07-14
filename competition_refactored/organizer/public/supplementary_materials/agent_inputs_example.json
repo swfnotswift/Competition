@@ -1,0 +1,17 @@
+{
+  "task_id": "part3_report_generation",
+  "requirement_doc_path": "report_requirements/agent_requirement.docx",
+  "template_doc_path": "report_requirements/report_template.docx",
+  "overview_path": "public/overview.txt",
+  "data_schema_path": "public/data_schema.md",
+  "pipeline_mcp_spec_path": "public/pipeline_mcp_spec.md",
+  "scenario_dir": "scenario/",
+  "train_csv_path": "source_data/train.csv",
+  "unlabelled_csv_path": "hidden/unlabelled.csv",
+  "tool_endpoints": {
+    "predict_sales_pipeline": "http://127.0.0.1:8001/predict_sales_pipeline",
+    "doc_qa": "http://127.0.0.1:8001/doc_qa",
+    "data_qa": "http://127.0.0.1:8001/data_qa"
+  },
+  "output_dir": "outputs/part3/"
+}

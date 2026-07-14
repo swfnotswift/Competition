@@ -1,0 +1,25 @@
+{
+  "case_id": "case_03_easy",
+  "difficulty": "easy",
+  "tasks": [
+    {
+      "task_id": "case_03_easy_doc_qa",
+      "module": "doc_qa",
+      "question": "unlabeled.csv 是否包含 Sales 字段？参赛者需要对它做什么？",
+      "input": {
+        "corpus_dir": "corpus/"
+      },
+      "expected_output_type": "json_text"
+    },
+    {
+      "task_id": "case_03_easy_data_qa",
+      "module": "data_qa",
+      "question": "统计 Open=0 的样本数量和占比。",
+      "input": {
+        "csv_path": "data/train.csv"
+      },
+      "expected_output_type": "json_text",
+      "answer_key": "closed_store_count_ratio"
+    }
+  ]
+}

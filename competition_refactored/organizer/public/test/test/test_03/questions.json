@@ -1,0 +1,25 @@
+{
+  "case_id": "test_03_medium",
+  "difficulty": "medium",
+  "tasks": [
+    {
+      "task_id": "test_03_medium_doc_qa",
+      "module": "doc_qa",
+      "question": "本赛题数据是否需要参赛者额外合并 store.csv？请说明原因。",
+      "input": {
+        "corpus_dir": "corpus/"
+      },
+      "expected_output_type": "json_text"
+    },
+    {
+      "task_id": "test_03_medium_data_qa",
+      "module": "data_qa",
+      "question": "统计 train.csv 中各字段的缺失值数量，并列出缺失值最多的前三个字段。",
+      "input": {
+        "csv_path": "data/train.csv"
+      },
+      "expected_output_type": "json_text",
+      "answer_key": "missing_top3"
+    }
+  ]
+}

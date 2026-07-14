@@ -1,0 +1,16 @@
+{
+  "case_id": "case_01_easy",
+  "difficulty": "easy",
+  "doc_qa": {
+    "answer": "本赛题第一部分使用 RMSPE 作为预测评价指标。RMSPE 越低表示预测结果越好，不是越大越好。",
+    "keywords": [
+      "RMSPE",
+      "越低越好",
+      "预测评价指标"
+    ]
+  },
+  "data_qa": {
+    "answer_key": "max_sales_row",
+    "note": "请运行 scripts/generate_gold_answers.py 基于真实 train.csv 自动生成该部分标准答案。"
+  }
+}

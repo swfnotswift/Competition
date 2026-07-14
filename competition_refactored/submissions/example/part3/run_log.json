@@ -1,0 +1,43 @@
+{
+  "format_version": "1.0",
+  "note": "出题方私有参考答案调用记录；不得包含在参赛者公开包中。",
+  "tool_calls": [
+    {
+      "tool": "predict_sales_pipeline",
+      "status": "success",
+      "input": {
+        "input_csv_path": "organizer/private/hidden/unlabelled.csv",
+        "output_dir": "submissions/example/part1"
+      },
+      "output": {
+        "result_csv_path": "submissions/example/part1/result.csv",
+        "row_count": 46830,
+        "columns": ["Id", "Sales"]
+      }
+    },
+    {
+      "tool": "doc_qa",
+      "status": "success",
+      "input": {
+        "case_count": 5,
+        "corpus_dir": "organizer/public/public"
+      },
+      "output": {
+        "answer_file": "submissions/example/part2/answers.json",
+        "answered_task_count": 5
+      }
+    },
+    {
+      "tool": "data_qa",
+      "status": "success",
+      "input": {
+        "case_count": 5,
+        "csv_path": "organizer/public/source_data/train.csv"
+      },
+      "output": {
+        "answer_file": "submissions/example/part2/answers.json",
+        "answered_task_count": 5
+      }
+    }
+  ]
+}

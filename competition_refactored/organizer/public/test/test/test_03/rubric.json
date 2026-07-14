@@ -1,0 +1,20 @@
+{
+  "total_score": 4.0,
+  "modules": {
+    "doc_qa": {
+      "score": 2.0,
+      "criteria": {
+        "answer_correctness": 1.6,
+        "no_hallucination": 0.4
+      }
+    },
+    "data_qa": {
+      "score": 2.0,
+      "criteria": {
+        "calculation_correctness": 1.4,
+        "field_usage_correctness": 0.3,
+        "structured_output": 0.3
+      }
+    }
+  }
+}

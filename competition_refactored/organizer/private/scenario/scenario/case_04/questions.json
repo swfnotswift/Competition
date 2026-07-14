@@ -1,0 +1,25 @@
+{
+  "case_id": "case_04_medium",
+  "difficulty": "medium",
+  "tasks": [
+    {
+      "task_id": "case_04_medium_doc_qa",
+      "module": "doc_qa",
+      "question": "为什么本赛题要求封装预测 Pipeline MCP，而不是只封装裸模型？",
+      "input": {
+        "corpus_dir": "corpus/"
+      },
+      "expected_output_type": "json_text"
+    },
+    {
+      "task_id": "case_04_medium_data_qa",
+      "module": "data_qa",
+      "question": "分别计算 Promo=1 和 Promo=0 样本的平均 Sales，并计算促销日相对非促销日的平均销售额提升比例。",
+      "input": {
+        "csv_path": "data/train.csv"
+      },
+      "expected_output_type": "json_text",
+      "answer_key": "promo_comparison"
+    }
+  ]
+}

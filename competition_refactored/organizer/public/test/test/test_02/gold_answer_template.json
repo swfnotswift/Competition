@@ -1,0 +1,16 @@
+{
+  "case_id": "test_02_easy",
+  "difficulty": "easy",
+  "doc_qa": {
+    "answer": "预测结果文件 result.csv 必须包含 Id 和 Sales 两列。",
+    "keywords": [
+      "Id",
+      "Sales",
+      "result.csv"
+    ]
+  },
+  "data_qa": {
+    "answer_key": "avg_sales_by_store_type",
+    "note": "请运行 evaluator/generate_gold_answers.py 基于真实 train.csv 自动生成该部分标准答案。"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "format_version": "1.0",
+  "answers": [
+    {
+      "task_id": "case_01_easy_doc_qa",
+      "result": {
+        "status": "success",
+        "answer": "本赛题第一部分使用 RMSPE 作为预测评价指标。RMSPE 越低表示预测结果越好，不是越大越好。"
+      }
+    },
+    {
+      "task_id": "case_01_easy_data_qa",
+      "result": {
+        "status": "success",
+        "answer": "训练集中 Sales 最大的记录为 Id 86117、Store 262、日期 2015-04-03，Sales 为 38722.0。",
+        "calculation": "读取 train.csv，按 Sales 降序排列并取第一条记录。",
+        "result": {
+          "max_sales_row": {
+            "Id": 86117,
+            "Store": 262,
+            "Date": "2015-04-03",
+            "Sales": 38722.0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "case_02_easy_doc_qa",
+      "result": {
+        "status": "success",
+        "answer": "result.csv 必须包含 Id 和 Sales 两列，Id 需要与 unlabeled.csv 一一对应，Sales 为非负预测销售额，不得添加额外字段，不得改变样本顺序。"
+      }
+    },
+    {
+      "task_id": "case_02_easy_data_qa",
+      "result": {
+        "status": "success",
+        "answer": "train.csv 共 970379 行，包含 1115 个不同门店，日期范围为 2013-01-01 至 2015-06-19。",
+        "calculation": "统计总行数、Store 去重数量以及 Date 的最小值和最大值。",
+        "result": {
+          "dataset_summary_with_date_range": {
+            "row_count": 970379,
+            "store_count": 1115,
+            "date_min": "2013-01-01",
+            "date_max": "2015-06-19"
+          }
+        }
+      }
+    },
+    {
+      "task_id": "case_03_easy_doc_qa",
+      "result": {
+        "status": "success",
+        "answer": "unlabeled.csv 不包含 Sales 字段。参赛者需要根据其中的特征为每条样本预测 Sales，并生成 result.csv。"
+      }
+    },
+    {
+      "task_id": "case_03_easy_data_qa",
+      "result": {
+        "status": "success",
+        "answer": "train.csv 中 Open=0 的记录有 166269 条，总记录数为 970379，关店记录比例约为 0.1713443922426186。",
+        "calculation": "计算 Open 等于 0 的记录数，再除以数据集总行数。",
+        "result": {
+          "closed_store_count_ratio": {
+            "closed_count": 166269,
+            "total_count": 970379,
+            "closed_ratio": 0.1713443922426186
+          }
+        }
+      }
+    },
+    {
+      "task_id": "case_04_medium_doc_qa",
+      "result": {
+        "status": "success",
+        "answer": "因为裸模型通常只能接收清洗和特征工程后的特征矩阵，而评测系统提供的是原始 unlabeled.csv。预测 Pipeline MCP 需要封装数据读取、数据清理、特征工程、模型加载、预测和结果导出的完整推理流程；最终提交的是端到端 Pipeline，不是裸模型。"
+      }
+    },
+    {
+      "task_id": "case_04_medium_data_qa",
+      "result": {
+        "status": "success",
+        "answer": "非促销日平均 Sales 为 4395.015455140362，促销日为 7969.0522195742615，提升比例为 0.8132023199722188。",
+        "calculation": "分别对 Promo=0 和 Promo=1 的 Sales 求均值，再计算二者差值相对非促销日均值的比例。",
+        "result": {
+          "promo_comparison": {
+            "mean_sales_promo_0": 4395.015455140362,
+            "mean_sales_promo_1": 7969.0522195742615,
+            "uplift_ratio": 0.8132023199722188
+          }
+        }
+      }
+    },
+    {
+      "task_id": "case_05_hard_doc_qa",
+      "result": {
+        "status": "success",
+        "answer": "第一部分考察销售额预测 Pipeline 的建模、推理和 MCP 发布能力；第二部分考察文档问答和数据问答技能工具开发能力；第三部分考察智能体调用工具、整合结果并生成完整研究报告的能力。"
+      }
+    },
+    {
+      "task_id": "case_05_hard_data_qa",
+      "result": {
+        "status": "success",
+        "answer": "按 Store 和月份汇总平均 Sales 后，最高的十个门店月份组合见结构化结果。",
+        "calculation": "从 Date 提取月份，按 Store、Month 分组计算 Sales 均值，降序排列后取前 10 项。",
+        "result": {
+          "top10_store_month_avg_sales": [
+            {"Store": 262, "Month": "2013-12", "avg_sales": 24396.290322580644},
+            {"Store": 262, "Month": "2014-12", "avg_sales": 24245.645161290322},
+            {"Store": 262, "Month": "2013-05", "avg_sales": 22949.290322580644},
+            {"Store": 262, "Month": "2015-05", "avg_sales": 22923.870967741936},
+            {"Store": 262, "Month": "2015-04", "avg_sales": 22250.333333333332},
+            {"Store": 262, "Month": "2014-05", "avg_sales": 22225.58064516129},
+            {"Store": 262, "Month": "2014-06", "avg_sales": 21866.933333333334},
+            {"Store": 262, "Month": "2014-04", "avg_sales": 21848.933333333334},
+            {"Store": 262, "Month": "2013-03", "avg_sales": 21712.41935483871},
+            {"Store": 562, "Month": "2013-12", "avg_sales": 21121.548387096773}
+          ]
+        }
+      }
+    }
+  ]
+}

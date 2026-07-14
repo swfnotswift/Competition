@@ -1,0 +1,25 @@
+{
+  "case_id": "case_02_easy",
+  "difficulty": "easy",
+  "tasks": [
+    {
+      "task_id": "case_02_easy_doc_qa",
+      "module": "doc_qa",
+      "question": "result.csv 的输出格式要求是什么？",
+      "input": {
+        "corpus_dir": "corpus/"
+      },
+      "expected_output_type": "json_text"
+    },
+    {
+      "task_id": "case_02_easy_data_qa",
+      "module": "data_qa",
+      "question": "train.csv 中共有多少条样本、多少个不同门店、日期范围是什么？",
+      "input": {
+        "csv_path": "data/train.csv"
+      },
+      "expected_output_type": "json_text",
+      "answer_key": "dataset_summary_with_date_range"
+    }
+  ]
+}

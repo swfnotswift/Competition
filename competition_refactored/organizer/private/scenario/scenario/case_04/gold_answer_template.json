@@ -1,0 +1,19 @@
+{
+  "case_id": "case_04_medium",
+  "difficulty": "medium",
+  "doc_qa": {
+    "answer": "因为裸模型通常只能接收清洗和特征工程后的特征矩阵，而评测系统提供的是原始 unlabeled.csv。预测 Pipeline MCP 需要封装数据读取、数据清理、特征工程、模型加载、预测和结果导出的完整推理流程；最终提交的是端到端 Pipeline，不是裸模型。",
+    "keywords": [
+      "原始 unlabeled.csv",
+      "数据清理",
+      "特征工程",
+      "模型加载",
+      "完整推理流程",
+      "不是裸模型"
+    ]
+  },
+  "data_qa": {
+    "answer_key": "promo_comparison",
+    "note": "请运行 scripts/generate_gold_answers.py 基于真实 train.csv 自动生成该部分标准答案。"
+  }
+}
